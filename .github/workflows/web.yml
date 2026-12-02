@@ -1,0 +1,116 @@
+name: web
+
+# Everything this project ships is one HTML file. CI proves the file builds, then
+# plays it: the fork suite drives the real game in a real headless browser, the
+# invariant audit runs minutes of autoplay, and the result is published both as a
+# download and to GitHub Pages. Nothing is installed from a registry — the
+# bundler is Python standard library, the test harnesses are plain Node, and the
+# browser is the only external dependency. The PNGs and WAVs are ordinary files
+# in the repo; the bundler is what folds them into the single page.
+
+on:
+  push:
+    # `publish` is the branch a public repo gets: one commit, no development
+    # history. `main` keeps the development history locally.
+    branches: [main, publish]
+  pull_request: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Make sure a browser exists
+        # fork-test.sh and the probes drive chromium through the DevTools
+        # protocol; they exit 2 with a clear message if none is installed.
+        run: |
+          (command -v chromium || command -v chromium-browser || command -v google-chrome) >/dev/null || {
+            sudo apt-get update && sudo apt-get install -y chromium || sudo apt-get install -y chromium-browser
+          }
+
+      - name: Machine check
+        # The same preflight a contributor runs on their own box: Node 22+ (the
+        # harness needs the global WebSocket) and a chromium that actually starts
+        # headless here. Failing here says "the environment" instead of failing
+        # forty checks later looking like a broken game.
+        run: bash setup.sh --check
+
+      - name: Build the single file
+        run: python3 tools/bundle.py
+
+      - name: Static scan for the bug classes that bit this codebase
+        run: node tools/lint-scan.mjs
+
+      - name: The file inventory in MANIFEST.md still matches the repository
+        run: node tools/manifest-check.mjs
+
+      - name: The PNGs on disk are the art the shader draws
+        # assets/sprites/*.png are reviewed artefacts, but they are generated.
+        # This re-renders every sprite and diffs it pixel for pixel, so a change
+        # to the shading that nobody re-baked fails here instead of shipping
+        # art nobody looked at.
+        run: node tools/bake-sprites.mjs --check
+
+      - name: Fork suite — modes, layouts, and the game driven over CDP
+        run: bash test/fork-test.sh
+
+      - name: Invariant audit — minutes of autoplay, checked every frame
+        run: node tools/audit.mjs assinvaders.html 120
+
+      - name: Package the web folder the way it is shared
+        run: node tools/package-web.mjs
+
+      - name: Run the whole suite against the packaged copy
+        run: node test/fork-check.mjs dist-web/ass-invaders-web/index.html
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assinvaders-html
+          path: assinvaders.html
+          if-no-files-found: error
+
+  pages:
+    # main only: every push to main republishes the game at the Pages URL.
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python3 tools/bundle.py
+      - name: Stage the site
+        run: |
+          mkdir -p _site
+          # the samples ride inside the file as base64, so the site really is
+          # one document: no sibling folders to keep in step
+          cp assinvaders.html _site/index.html
+          # GPL-3 asks that the licence text travels with the copy on offer,
+          # and the page's own notice points at this filename
+          cp LICENSE.txt _site/LICENSE.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

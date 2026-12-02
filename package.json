@@ -1,0 +1,38 @@
+{
+  "name": "assinvaders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ass Invaders: 24 marching arses, one plunger-toilet, four umbrellas. A single-file HTML5 canvas game assembled by a Python bundler from vanilla JS modules plus external PNG and WAV assets, with a headless browser suite and a runtime invariant audit.",
+  "author": "sussjb99",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sussjb99/AssInvaders.git"
+  },
+  "homepage": "https://sussjb99.github.io/AssInvaders/",
+  "bugs": {
+    "url": "https://github.com/sussjb99/AssInvaders/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "python3 tools/bundle.py",
+    "build:dev": "python3 tools/bundle.py --dev",
+    "setup": "bash setup.sh",
+    "setup:check": "bash setup.sh --check",
+    "setup:full": "bash setup.sh --full",
+    "play": "\"${CHROMIUM:-chromium}\" \"$(pwd)/assinvaders.html\" >/dev/null 2>&1 || xdg-open assinvaders.html",
+    "serve": "echo 'open  http://127.0.0.1:8098/dev.html' && (python3 -m http.server 8098 --bind :: 2>/dev/null || python3 -m http.server 8098 --bind 127.0.0.1)",
+    "dev": "python3 tools/bundle.py --dev && npm run --silent serve",
+    "dev:audio-files": "python3 tools/bundle.py --dev --audio files && npm run --silent serve",
+    "package:web": "node tools/package-web.mjs",
+    "test": "bash test/fork-test.sh",
+    "shots": "bash test/fork-test.sh --shots",
+    "shots:landing": "node tools/landing-shots.mjs",
+    "test:packaged": "node test/fork-check.mjs dist-web/ass-invaders-web/index.html",
+    "test:audit": "node tools/audit.mjs assinvaders.html 120",
+    "test:recovery": "bash test/recovery-drill.sh",
+    "extract:audio": "python3 tools/extract-sfx.py",
+    "lint": "node tools/lint-scan.mjs",
+    "manifest": "node tools/manifest-check.mjs"
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "_readme": "assets/sprites/*.png are game INPUTS, not throwaway output: the game draws these files when they are present and falls back to src/skin.js (sprites: the 15 arses) or src/art.js (props: the 20 plunger/toilet/tp/poop/umbrella/splat/fly/puff files) when they are not. sha256 and pixels record the bytes that were reviewed and accepted. A file whose bytes differ from its manifest entry is an unreviewed change, and --check fails on it: look at it, then run `node tools/bake-sprites.mjs --accept` to accept it as the art. hand:true means a human drew it, so --check stops comparing it to the code - the fork suite judges hand art by what the pixels still do (flat tones, anatomy, eyes, blink, flash, the plunger silhouette, which umbrella cells are cover), which is the same thing it judges generated art by. canvas/pad/ow are not decorative: a sprite's dimensions are its hitbox, and the umbrella cover map is sampled from this file's alpha.",
+  "generator": "tools/bake-sprites.mjs",
+  "source": "src/skin.js (the arses) + src/art.js (the props)",
+  "chromium": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "sprites": [
+    {
+      "file": "peach-f0.png",
+      "kind": "peach",
+      "frame": 0,
+      "w": 106,
+      "h": 96,
+      "canvas": [
+        212,
+        192
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 37402,
+      "sha256": "60771da28d7257b3414fe2dea75c72c57ab8fbfb6921855812adebe25d366d1d",
+      "pixels": "40704:56896553",
+      "hand": false
+    },
+    {
+      "file": "peach-f1.png",
+      "kind": "peach",
+      "frame": 1,
+      "w": 106,
+      "h": 96,
+      "canvas": [
+        212,
+        192
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 35894,
+      "sha256": "eb74411f0d6f83fcb7aba6e64d5210593939836ec6d5b843e8647435de4ab864",
+      "pixels": "40704:56342827",
+      "hand": false
+    },
+    {
+      "file": "peach-f2.png",
+      "kind": "peach",
+      "frame": 2,
+      "w": 106,
+      "h": 96,
+      "canvas": [
+        212,
+        192
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 36441,
+      "sha256": "b0f11940e55c91f7cd32bc79dfae1e37d1962664d0871071b2b7c4f3ad07a64f",
+      "pixels": "40704:55952941",
+      "hand": false
+    },
+    {
+      "file": "gum-f0.png",
+      "kind": "gum",
+      "frame": 0,
+      "w": 110,
+      "h": 100,
+      "canvas": [
+        220,
+        200
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 42555,
+      "sha256": "21ac3d68db8b6d5ee8b546eb2f9c333436a018cfad0b87e1ba2093dedc1dd5ea",
+      "pixels": "44000:76456452",
+      "hand": false
+    },
+    {
+      "file": "gum-f1.png",
+      "kind": "gum",
+      "frame": 1,
+      "w": 110,
+      "h": 100,
+      "canvas": [
+        220,
+        200
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 41477,
+      "sha256": "f5f12dbe11996c58571d4dc7a8b6a4dd1b64740f409bb86d048d359daa519e00",
+      "pixels": "44000:78892623",
+      "hand": false
+    },
+    {
+      "file": "gum-f2.png",
+      "kind": "gum",
+      "frame": 2,
+      "w": 110,
+      "h": 100,
+      "canvas": [
+        220,
+        200
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 42013,
+      "sha256": "af0015e1b2268281c0dd7476ca605d43d668ca9eebb275967e1193a30fcb09ff",
+      "pixels": "44000:77587548",
+      "hand": false
+    },
+    {
+      "file": "ruddy-f0.png",
+      "kind": "ruddy",
+      "frame": 0,
+      "w": 112,
+      "h": 102,
+      "canvas": [
+        224,
+        204
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 46004,
+      "sha256": "be8b95788d2933fd49d4ef4f6ac887bf3a152645b81e8306d7c68cd0fc4fd4ff",
+      "pixels": "45696:67267159",
+      "hand": false
+    },
+    {
+      "file": "ruddy-f1.png",
+      "kind": "ruddy",
+      "frame": 1,
+      "w": 112,
+      "h": 102,
+      "canvas": [
+        224,
+        204
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 45587,
+      "sha256": "579a49d584a5fb4619c8dc70a27e9898a76ee8bc2491050b4b1495baf58d87f2",
+      "pixels": "45696:66610236",
+      "hand": false
+    },
+    {
+      "file": "ruddy-f2.png",
+      "kind": "ruddy",
+      "frame": 2,
+      "w": 112,
+      "h": 102,
+      "canvas": [
+        224,
+        204
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 46912,
+      "sha256": "231396196d02683269e3527cb3c45d120e99409b50810edc8ac6971ad268bb2e",
+      "pixels": "45696:65440680",
+      "hand": false
+    },
+    {
+      "file": "trucker-f0.png",
+      "kind": "trucker",
+      "frame": 0,
+      "w": 112,
+      "h": 102,
+      "canvas": [
+        224,
+        204
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 46733,
+      "sha256": "1b6ba3029e2696a8cdd0193fd8a5dbf2ba04576389fe00b34ddf4eeca7114ec9",
+      "pixels": "45696:73444643",
+      "hand": false
+    },
+    {
+      "file": "trucker-f1.png",
+      "kind": "trucker",
+      "frame": 1,
+      "w": 112,
+      "h": 102,
+      "canvas": [
+        224,
+        204
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 46632,
+      "sha256": "42eb08e820faae92830e249481f5dab913d726b1380311325a19f5d28ea1e8dc",
+      "pixels": "45696:74600929",
+      "hand": false
+    },
+    {
+      "file": "trucker-f2.png",
+      "kind": "trucker",
+      "frame": 2,
+      "w": 112,
+      "h": 102,
+      "canvas": [
+        224,
+        204
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 47319,
+      "sha256": "aea83e7a74e208411e147bb89c39b403a283a224d1e3b4e202151b7113aaf1ab",
+      "pixels": "45696:72908190",
+      "hand": false
+    },
+    {
+      "file": "boss-f0.png",
+      "kind": "boss",
+      "frame": 0,
+      "w": 240,
+      "h": 196,
+      "canvas": [
+        480,
+        392
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 105212,
+      "sha256": "99dbde69d79fe7274aae706fe55b44b41b98e30f2ea9da646025384bc1c378ce",
+      "pixels": "188160:189641282",
+      "hand": false
+    },
+    {
+      "file": "boss-f1.png",
+      "kind": "boss",
+      "frame": 1,
+      "w": 240,
+      "h": 196,
+      "canvas": [
+        480,
+        392
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 108974,
+      "sha256": "e888809f988db0deca8a2e89caac0760fa40d5db2fab8a4dfe28dda3d07b388f",
+      "pixels": "188160:199529244",
+      "hand": false
+    },
+    {
+      "file": "boss-f2.png",
+      "kind": "boss",
+      "frame": 2,
+      "w": 240,
+      "h": 196,
+      "canvas": [
+        480,
+        392
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 108385,
+      "sha256": "34f993227005c11c70ddcaec83136d09a6864c4dba1a38596f505e80dd32597c",
+      "pixels": "188160:192611626",
+      "hand": false
+    }
+  ],
+  "props": [
+    {
+      "file": "prop-plungerShot-0.png",
+      "name": "plungerShot-0",
+      "w": 41.6,
+      "h": 67.60000000000001,
+      "canvas": [
+        90,
+        142
+      ],
+      "pad": 1.5,
+      "ow": 0.9,
+      "bytes": 3860,
+      "sha256": "199344bf1ab9755f53e9d676f1d6dd62fbcacfcd92237b2aaa84072ae34e3385",
+      "pixels": "12780:5019852",
+      "hand": false
+    },
+    {
+      "file": "prop-toilet-0.png",
+      "name": "toilet-0",
+      "w": 93.60000000000001,
+      "h": 72.8,
+      "canvas": [
+        194,
+        152
+      ],
+      "pad": 1.5,
+      "ow": 1,
+      "bytes": 28631,
+      "sha256": "a1e6ce7b957acbe0738ee0063c63c4df51cc9b278df6b21602ff1e207dcdd7ee",
+      "pixels": "29488:51041619",
+      "hand": false
+    },
+    {
+      "file": "prop-toilet-1.png",
+      "name": "toilet-1",
+      "w": 93.60000000000001,
+      "h": 72.8,
+      "canvas": [
+        194,
+        152
+      ],
+      "pad": 1.5,
+      "ow": 1,
+      "bytes": 28161,
+      "sha256": "abb4285e02316ba65afc3308701522f2abcff29be98eabdf18d0322509494a96",
+      "pixels": "29488:47214691",
+      "hand": false
+    },
+    {
+      "file": "prop-tp-0.png",
+      "name": "tp-0",
+      "w": 36.4,
+      "h": 62.400000000000006,
+      "canvas": [
+        79,
+        131
+      ],
+      "pad": 1.5,
+      "ow": 0.9,
+      "bytes": 7518,
+      "sha256": "b6dee4d6f090e7aa9a1bea1e131f2259aa86d73cd2815b6799923a72bd49f3b7",
+      "pixels": "10349:14108307",
+      "hand": false
+    },
+    {
+      "file": "prop-tp-1.png",
+      "name": "tp-1",
+      "w": 36.4,
+      "h": 62.400000000000006,
+      "canvas": [
+        79,
+        131
+      ],
+      "pad": 1.5,
+      "ow": 0.9,
+      "bytes": 7909,
+      "sha256": "3a8d4235be083471973f02d6f388d9ae92731927040668d1dc45c1302aaa6f04",
+      "pixels": "10349:14097784",
+      "hand": false
+    },
+    {
+      "file": "prop-tp-2.png",
+      "name": "tp-2",
+      "w": 36.4,
+      "h": 62.400000000000006,
+      "canvas": [
+        79,
+        131
+      ],
+      "pad": 1.5,
+      "ow": 0.9,
+      "bytes": 7765,
+      "sha256": "c8927b0916c985a5c1eb915f64f19926a289d4d037deeebb8dc43aa631a1d4f1",
+      "pixels": "10349:14164411",
+      "hand": false
+    },
+    {
+      "file": "prop-poop-turd-0.png",
+      "name": "poop-turd-0",
+      "w": 36.4,
+      "h": 36.4,
+      "canvas": [
+        89,
+        89
+      ],
+      "pad": 4,
+      "ow": 3.276,
+      "bytes": 7040,
+      "sha256": "cb86f57be9dd53dffa65cae9547f6ba13a5356d06e653195bbf7cd4d677e0c3f",
+      "pixels": "7921:4629891",
+      "hand": false
+    },
+    {
+      "file": "prop-poop-swirl-0.png",
+      "name": "poop-swirl-0",
+      "w": 41.6,
+      "h": 46.800000000000004,
+      "canvas": [
+        102,
+        112
+      ],
+      "pad": 4.5,
+      "ow": 3.7439999999999998,
+      "bytes": 10059,
+      "sha256": "1e60915e6f5c4cbb2e1310f65c7e15308b6cff6c67b2b7ea5cb9662f1f0071d4",
+      "pixels": "11424:7386574",
+      "hand": false
+    },
+    {
+      "file": "prop-poop-soft-0.png",
+      "name": "poop-soft-0",
+      "w": 46.800000000000004,
+      "h": 52,
+      "canvas": [
+        114,
+        124
+      ],
+      "pad": 5,
+      "ow": 4.212000000000001,
+      "bytes": 11730,
+      "sha256": "e86afd31e947ce3cf8e0f612b7e1239cc6d1f3d25108439041eac6a1d6ebb6a4",
+      "pixels": "14136:9524397",
+      "hand": false
+    },
+    {
+      "file": "prop-umb-ok.png",
+      "name": "umb-ok",
+      "w": 119.60000000000001,
+      "h": 98.8,
+      "canvas": [
+        246,
+        204
+      ],
+      "pad": 1.5,
+      "ow": 1,
+      "bytes": 43664,
+      "sha256": "f74463501ad2b1f9fd0dee27acf3b7fb2e3bdd7dceed23a4574b592dda94d690",
+      "pixels": "50184:27892674",
+      "hand": false
+    },
+    {
+      "file": "prop-umb-insideout.png",
+      "name": "umb-insideout",
+      "w": 119.60000000000001,
+      "h": 98.8,
+      "canvas": [
+        246,
+        204
+      ],
+      "pad": 1.5,
+      "ow": 1,
+      "bytes": 27022,
+      "sha256": "ff592c3ca43bc1fb9235e3cc3659cac6337a84bbdd957439daf1b07d49217935",
+      "pixels": "50184:20693955",
+      "hand": false
+    },
+    {
+      "file": "prop-splat-0.png",
+      "name": "splat-0",
+      "w": 78,
+      "h": 52,
+      "canvas": [
+        158,
+        106
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 2821,
+      "sha256": "4545ab3e8c6e71e201a1fa6d1221a3b01370b533ae02b11df4340c508a328dbb",
+      "pixels": "16748:2211785",
+      "hand": false
+    },
+    {
+      "file": "prop-splat-1.png",
+      "name": "splat-1",
+      "w": 78,
+      "h": 52,
+      "canvas": [
+        158,
+        106
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 4313,
+      "sha256": "566a4139bf38cb19440436ceadffbaed22e7b7ed8574645afa47ebec635db5f6",
+      "pixels": "16748:2905617",
+      "hand": false
+    },
+    {
+      "file": "prop-splat-2.png",
+      "name": "splat-2",
+      "w": 78,
+      "h": 52,
+      "canvas": [
+        158,
+        106
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 6167,
+      "sha256": "1ebab3103d767e5c3d8bee5eb13c769160f0f0fdf1d6eaba8720077e9d410c49",
+      "pixels": "16748:3993813",
+      "hand": false
+    },
+    {
+      "file": "prop-splat-3.png",
+      "name": "splat-3",
+      "w": 78,
+      "h": 52,
+      "canvas": [
+        158,
+        106
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 7567,
+      "sha256": "fd3764d0b1f0fb8c21df14fd6b966e3060c6b8d2be7eab0ee76a2b1aa01b7790",
+      "pixels": "16748:5811906",
+      "hand": false
+    },
+    {
+      "file": "prop-fly-0.png",
+      "name": "fly-0",
+      "w": 18.2,
+      "h": 15.600000000000001,
+      "canvas": [
+        39,
+        34
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 1190,
+      "sha256": "61790a1e645b0e0b4c66f12f1e8c771816fcc0ba020a973c0a401dc378c64e2f",
+      "pixels": "1326:946556",
+      "hand": false
+    },
+    {
+      "file": "prop-fly-1.png",
+      "name": "fly-1",
+      "w": 18.2,
+      "h": 15.600000000000001,
+      "canvas": [
+        39,
+        34
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 1201,
+      "sha256": "f1fa79007fbf861e4d3ebd7fd9b9e080dd1fed23392288a7e430056a2ccbabac",
+      "pixels": "1326:1034220",
+      "hand": false
+    },
+    {
+      "file": "prop-puff-0.png",
+      "name": "puff-0",
+      "w": 57.2,
+      "h": 31.200000000000003,
+      "canvas": [
+        117,
+        65
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 4241,
+      "sha256": "09cf6275307de26e8b02f7da2df3e10358844f6f700a84f31a14577ee4f6e684",
+      "pixels": "7605:7505623",
+      "hand": false
+    },
+    {
+      "file": "prop-puff-1.png",
+      "name": "puff-1",
+      "w": 57.2,
+      "h": 31.200000000000003,
+      "canvas": [
+        117,
+        65
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 4865,
+      "sha256": "dc996571df83551aaf2267699084d46812af7bb182b4abc217e771103e878361",
+      "pixels": "7605:9491998",
+      "hand": false
+    },
+    {
+      "file": "prop-puff-2.png",
+      "name": "puff-2",
+      "w": 57.2,
+      "h": 31.200000000000003,
+      "canvas": [
+        117,
+        65
+      ],
+      "pad": 0.5,
+      "ow": 0,
+      "bytes": 5136,
+      "sha256": "fb8df53a2a432f8ec9b713f863d982d3510b95cf431b97bfdf3ac1c648f76944",
+      "pixels": "7605:11697276",
+      "hand": false
+    }
+  ],
+  "backgrounds": [
+    {
+      "file": "backdrop.png",
+      "name": "backdrop",
+      "w": 1280,
+      "h": 720,
+      "canvas": [
+        1280,
+        720
+      ],
+      "pad": 0,
+      "ow": 0,
+      "bytes": 80029,
+      "sha256": "6877beb97cc4c1269795f5b16a05453d98506d2f3b328a8d42219de26cac6901",
+      "pixels": "921600:767640937",
+      "hand": false
+    }
+  ]
+}
