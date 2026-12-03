@@ -27,10 +27,11 @@ tracked. The directories those land in are described at the end.
 | `setup.ps1` | the Windows machine check, then the gates: `-Check`, `-Full`, `-Clean` |
 | `setup.sh` | the same on anything POSIX: `--check`, `--full`, `--clean` |
 
-## `.github/workflows`
+## `.github`
 
 | File | What it is |
 |---|---|
+| `.github/FUNDING.yml` | GitHub's own convention for the **Sponsor** button: this filename, in this folder, is what makes the button appear, and it points at the ko-fi page |
 | `.github/workflows/web.yml` | the only CI job: build, lint scan, sprite review check, the full suite across three media configurations, the invariant audit, the manifest check, the packaged copy, then Pages |
 
 ## `src` — the game, in six modules
